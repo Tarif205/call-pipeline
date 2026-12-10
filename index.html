@@ -11,11 +11,11 @@ body{
   font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:1000px;margin:0 auto;padding:24px 18px 40px}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 40px}
 h1{font-size:21px;font-weight:600;margin:0 0 3px;color:#fff}
 .by{margin:0 0 18px;font-size:13px;color:#fff;opacity:.6}
 
-.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
 #pills{display:flex;flex-wrap:wrap;gap:6px}
 button{font:inherit;cursor:pointer;background:transparent;color:#fff;border:1px solid #585f65;padding:4px 10px}
 button:hover{border-color:#9aa3aa}
@@ -25,18 +25,19 @@ button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#23272b}
 button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 
 .scroll{overflow-x:auto}
-svg{display:block;width:100%;min-width:760px;height:auto}
-.cap{margin:6px 0 22px;font-size:12.5px;color:#fff;opacity:.55}
+svg{display:block;width:100%;min-width:680px;height:auto}
 
 .wire{fill:none;stroke:#6d757b;stroke-width:1.4}
 .ah{fill:#6d757b}
-.flowing .wire{stroke-dasharray:6 6;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-24}}
+.flowing .wire{stroke-dasharray:5 5;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
 .dot{fill:#fff;stroke:#23272b;stroke-width:2.5;opacity:0}
 .dot.on{opacity:1}
 .dot.bad{fill:#e5705f}
 
 .bx{fill:#2c3135;stroke:#565d63;stroke-width:1.3}
+.hd{font-size:14px;font-weight:600;fill:#fff}
+.sub{font-size:12px;fill:#fff;opacity:.55}
 .nm{font-size:15px;font-weight:600;fill:#fff}
 .sm{font-size:11.5px;fill:#fff;opacity:.62}
 .li{font-size:11.5px;fill:#fff;opacity:.62}
@@ -47,20 +48,23 @@ svg{display:block;width:100%;min-width:760px;height:auto}
 .broke .bx{stroke:#e5705f;stroke-width:2.4;fill:#3a2a28;animation:none}
 @keyframes blink{0%,100%{stroke-opacity:1}50%{stroke-opacity:.3}}
 
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media (max-width:760px){.cols{grid-template-columns:1fr;gap:20px}}
-h2{font-size:13px;font-weight:600;margin:0 0 6px;color:#fff}
-ul{list-style:none;margin:0;padding:0;min-height:230px}
-li{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:5px 0;border-top:1px solid #363c41;font-size:13.5px;color:#fff}
-li:first-child{border-top:none}
-.tc{color:#fff;opacity:.5;font:11.5px ui-monospace,Consolas,monospace;padding-top:2px}
-.who{color:#fff;opacity:.5;font-size:12px}
-li.bad{border-left:2px solid #e5705f;padding-left:8px;margin-left:-10px}
-dl{margin:0}
-dt{font-size:12px;color:#fff;opacity:.5;margin-top:11px}
-dt:first-child{margin-top:0}
-dd{margin:1px 0 0;font-size:13.5px;color:#fff}
-code{font:12.5px ui-monospace,Consolas,monospace;background:#343b41;padding:0 3px;color:#fff}
+.steps{display:flex;gap:6px;margin:22px 0 14px}
+.steps i{flex:1;height:2px;background:#3a4147;display:block}
+.steps i.on{background:#fff}
+.steps i.bad{background:#e5705f}
+
+.say{min-height:86px}
+.lab{font:12px ui-monospace,Consolas,monospace;color:#fff;opacity:.5;margin:0 0 4px}
+.msg{font-size:17px;line-height:1.45;color:#fff;margin:0;max-width:62ch}
+
+.key{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;padding-top:14px;
+     border-top:1px solid #363c41;font-size:12.5px;color:#fff;opacity:.75}
+.key span{display:flex;align-items:center;gap:7px}
+.key b{display:block;width:18px;height:12px;flex:none}
+.sw-line{height:0!important;border-top:1.4px solid #6d757b}
+.sw-dash{background:#1c2023;border:1px dashed #565d63}
+.sw-add{background:#323940;border:1.5px solid #b9c3ca}
+.sw-bad{background:#3a2a28;border:1.5px solid #e5705f}
 @media (prefers-reduced-motion:reduce){.flowing .wire,.live .bx{animation:none}}
 </style>
 </head>
@@ -76,120 +80,128 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:#343b41;padding:0 3p
 </div>
 
 <div class="scroll">
-<svg id="flow" viewBox="0 0 810 400" role="img"
-     aria-label="Call pipeline: caller, SIP media on LiveKit or Pipecat, VAD and end of turn on Silero VAD and Smart Turn v3, streaming speech to text on Soniox, Sarvam or Deepgram, then a dialogue manager calling a product lookup and backend, then an added output check, an added text normaliser, ElevenLabs text to speech, back to the caller.">
+<svg id="flow" viewBox="0 0 760 556" role="img"
+     aria-label="Call pipeline in two columns. Hearing the caller: caller speaks, SIP media on LiveKit Agents or Pipecat, VAD and end of turn on Silero VAD and Smart Turn v3, streaming speech to text on Soniox, Sarvam or Deepgram, then the dialogue manager. Answering the caller: product lookup on pgvector or SQL, backend and CRM, an added output check, an added text normaliser, ElevenLabs text to speech, then the caller hears.">
+
+  <text class="hd" x="190" y="26" text-anchor="middle">1 · Hearing the caller</text>
+  <text class="hd" x="570" y="26" text-anchor="middle">2 · Answering the caller</text>
 
   <g id="wires">
-    <path class="wire" d="M100,67 H112"/> <path class="ah" d="M112,63 L120,67 L112,71 z"/>
-    <path class="wire" d="M320,67 H342"/> <path class="ah" d="M342,63 L350,67 L342,71 z"/>
-    <path class="wire" d="M560,67 H582"/> <path class="ah" d="M582,63 L590,67 L582,71 z"/>
-    <path class="wire" d="M690,94 V115 H390 V126"/> <path class="ah" d="M386,126 L390,134 L394,126 z"/>
-    <path class="wire" d="M530,172 H552"/> <path class="ah" d="M552,168 L560,172 L552,176 z"/>
-    <path class="wire" d="M560,190 H538"/> <path class="ah" d="M538,186 L530,190 L538,194 z"/>
-    <path class="wire" d="M530,238 H552"/> <path class="ah" d="M552,234 L560,238 L552,242 z"/>
-    <path class="wire" d="M560,256 H538"/> <path class="ah" d="M538,252 L530,256 L538,260 z"/>
-    <path class="wire" d="M390,280 V305 H675 V318"/> <path class="ah" d="M671,318 L675,326 L679,318 z"/>
-    <path class="wire" d="M560,359 H538"/> <path class="ah" d="M538,355 L530,359 L538,363 z"/>
-    <path class="wire" d="M300,359 H278"/> <path class="ah" d="M278,355 L270,359 L278,363 z"/>
-    <path class="wire" d="M150,359 H128"/> <path class="ah" d="M128,355 L120,359 L128,363 z"/>
+    <path class="wire" d="M190,84 V110"/>  <path class="ah" d="M186,110 L190,118 L194,110 z"/>
+    <path class="wire" d="M190,170 V196"/> <path class="ah" d="M186,196 L190,204 L194,196 z"/>
+    <path class="wire" d="M190,256 V282"/> <path class="ah" d="M186,282 L190,290 L194,282 z"/>
+    <path class="wire" d="M190,342 V368"/> <path class="ah" d="M186,368 L190,376 L194,368 z"/>
+
+    <path class="wire" d="M570,92 V116"/>  <path class="ah" d="M566,116 L570,124 L574,116 z"/>
+    <path class="wire" d="M570,176 V200"/> <path class="ah" d="M566,200 L570,208 L574,200 z"/>
+    <path class="wire" d="M570,260 V284"/> <path class="ah" d="M566,284 L570,292 L574,284 z"/>
+    <path class="wire" d="M570,344 V368"/> <path class="ah" d="M566,368 L570,376 L574,368 z"/>
+    <path class="wire" d="M570,428 V452"/> <path class="ah" d="M566,452 L570,460 L574,452 z"/>
   </g>
 
-  <path id="route" d="M60,67 H690 V115 H390 V305 H675 V359 H70" fill="none" stroke="none"/>
+  <path id="route" d="M190,40 V534 H380 V10 H570 V504" fill="none" stroke="none"/>
 
   <g class="st endpt" id="g-in">
-    <rect class="bx" x="20" y="40" width="80" height="54"/>
-    <text class="nm" x="60" y="72" text-anchor="middle">Caller</text>
+    <rect class="bx" x="60" y="40" width="260" height="44" rx="10"/>
+    <text class="nm" x="190" y="68" text-anchor="middle">Caller speaks</text>
   </g>
 
   <g class="st" id="g-sip">
-    <rect class="bx" x="120" y="40" width="200" height="54"/>
-    <text class="nm" x="220" y="64" text-anchor="middle">SIP / media</text>
-    <text class="sm" x="220" y="81" text-anchor="middle">LiveKit Agents or Pipecat</text>
+    <rect class="bx" x="60" y="118" width="260" height="52" rx="10"/>
+    <text class="nm" x="190" y="140" text-anchor="middle">SIP / media</text>
+    <text class="sm" x="190" y="157" text-anchor="middle">LiveKit Agents or Pipecat</text>
   </g>
 
   <g class="st" id="g-turn">
-    <rect class="bx" x="350" y="40" width="210" height="54"/>
-    <text class="nm" x="455" y="64" text-anchor="middle">VAD + end of turn</text>
-    <text class="sm" x="455" y="81" text-anchor="middle">Silero VAD + Smart Turn v3</text>
+    <rect class="bx" x="60" y="204" width="260" height="52" rx="10"/>
+    <text class="nm" x="190" y="226" text-anchor="middle">VAD + end of turn</text>
+    <text class="sm" x="190" y="243" text-anchor="middle">Silero VAD + Smart Turn v3</text>
   </g>
 
   <g class="st" id="g-stt">
-    <rect class="bx" x="590" y="40" width="200" height="54"/>
-    <text class="nm" x="690" y="64" text-anchor="middle">Streaming STT</text>
-    <text class="sm" x="690" y="81" text-anchor="middle">Soniox, Sarvam, Deepgram</text>
+    <rect class="bx" x="60" y="290" width="260" height="52" rx="10"/>
+    <text class="nm" x="190" y="312" text-anchor="middle">Streaming STT</text>
+    <text class="sm" x="190" y="329" text-anchor="middle">Soniox, Sarvam, Deepgram</text>
   </g>
 
   <g class="st" id="g-dm">
-    <rect class="bx" x="250" y="134" width="280" height="146"/>
-    <text class="nm" x="390" y="157" text-anchor="middle">Dialogue manager</text>
-    <text class="sm" x="390" y="174" text-anchor="middle">state machine + LLM for open turns</text>
-    <text class="li" x="270" y="200">greeting state, enterable once</text>
-    <text class="li" x="270" y="221">confirm every value back</text>
-    <text class="li" x="270" y="242">act first, speak afterwards</text>
-    <text class="li" x="270" y="263">holding line if nothing is ready</text>
+    <rect class="bx" x="60" y="376" width="260" height="140" rx="10"/>
+    <text class="nm" x="190" y="398" text-anchor="middle">Dialogue manager</text>
+    <text class="sm" x="190" y="415" text-anchor="middle">state machine + LLM for open turns</text>
+    <text class="li" x="80" y="441">greeting state, enterable once</text>
+    <text class="li" x="80" y="461">confirm every value back</text>
+    <text class="li" x="80" y="481">act first, speak afterwards</text>
+    <text class="li" x="80" y="501">holding line if nothing is ready</text>
   </g>
 
   <g class="st" id="g-look">
-    <rect class="bx" x="560" y="146" width="230" height="52"/>
-    <text class="nm" x="675" y="169" text-anchor="middle">Product lookup</text>
-    <text class="sm" x="675" y="186" text-anchor="middle">pgvector or SQL, filter by id</text>
+    <rect class="bx" x="440" y="40" width="260" height="52" rx="10"/>
+    <text class="nm" x="570" y="62" text-anchor="middle">Product lookup</text>
+    <text class="sm" x="570" y="79" text-anchor="middle">pgvector or SQL, filter by id</text>
   </g>
 
   <g class="st" id="g-back">
-    <rect class="bx" x="560" y="212" width="230" height="52"/>
-    <text class="nm" x="675" y="235" text-anchor="middle">Backend / CRM</text>
-    <text class="sm" x="675" y="252" text-anchor="middle">transfers, bookings, records</text>
+    <rect class="bx" x="440" y="124" width="260" height="52" rx="10"/>
+    <text class="nm" x="570" y="146" text-anchor="middle">Backend / CRM</text>
+    <text class="sm" x="570" y="163" text-anchor="middle">transfers, bookings, records</text>
   </g>
 
   <g class="st add" id="g-guard">
-    <rect class="bx" x="560" y="326" width="230" height="56"/>
-    <text class="nm" x="675" y="350" text-anchor="middle">+ Output check</text>
-    <text class="sm" x="675" y="367" text-anchor="middle">structured output + validator</text>
+    <rect class="bx" x="440" y="208" width="260" height="52" rx="10"/>
+    <text class="nm" x="570" y="230" text-anchor="middle">+ Output check</text>
+    <text class="sm" x="570" y="247" text-anchor="middle">structured output + validator</text>
   </g>
 
   <g class="st add" id="g-norm">
-    <rect class="bx" x="300" y="326" width="230" height="56"/>
-    <text class="nm" x="415" y="350" text-anchor="middle">+ Text normaliser</text>
-    <text class="sm" x="415" y="367" text-anchor="middle">SSML say-as, breaks, chunks</text>
+    <rect class="bx" x="440" y="292" width="260" height="52" rx="10"/>
+    <text class="nm" x="570" y="314" text-anchor="middle">+ Text normaliser</text>
+    <text class="sm" x="570" y="331" text-anchor="middle">SSML say-as, breaks, chunks</text>
   </g>
 
   <g class="st" id="g-tts">
-    <rect class="bx" x="150" y="330" width="120" height="52"/>
-    <text class="nm" x="210" y="353" text-anchor="middle">TTS</text>
-    <text class="sm" x="210" y="370" text-anchor="middle">ElevenLabs</text>
+    <rect class="bx" x="440" y="376" width="260" height="52" rx="10"/>
+    <text class="nm" x="570" y="398" text-anchor="middle">TTS</text>
+    <text class="sm" x="570" y="415" text-anchor="middle">ElevenLabs</text>
   </g>
 
   <g class="st endpt" id="g-out">
-    <rect class="bx" x="20" y="330" width="100" height="52"/>
-    <text class="nm" x="70" y="362" text-anchor="middle">Caller</text>
+    <rect class="bx" x="440" y="460" width="260" height="44" rx="10"/>
+    <text class="nm" x="570" y="488" text-anchor="middle">Caller hears</text>
   </g>
 
-  <circle class="dot" id="dot" r="6.5" cx="60" cy="67"/>
+  <text class="sub" x="190" y="540" text-anchor="middle">audio in, text out</text>
+  <text class="sub" x="570" y="540" text-anchor="middle">text in, audio out</text>
+
+  <circle class="dot" id="dot" r="6.5" cx="190" cy="40"/>
 </svg>
 </div>
-<p class="cap">Stages marked + are not there now.</p>
 
-<div class="cols">
-  <div>
-    <h2>Call log</h2>
-    <ul id="log"></ul>
-  </div>
-  <div>
-    <h2>Notes</h2>
-    <dl id="verdict"></dl>
-  </div>
+<div class="steps" id="steps"></div>
+<div class="say">
+  <p class="lab" id="lab"></p>
+  <p class="msg" id="msg"></p>
+</div>
+
+<div class="key">
+  <span><b class="sw-line"></b>normal path</span>
+  <span><b class="sw-dash"></b>the caller, outside the system</span>
+  <span><b class="sw-add"></b>stage not there now</span>
+  <span><b class="sw-bad"></b>where the clip broke</span>
 </div>
 
 </div>
 
 <script>
 const ANCHORS = {
-  in:[100,67], sip:[120,67], turn:[350,67], stt:[590,67],
-  dm:[390,134], look:[390,134], back:[390,134],
-  guard:[675,326], norm:[530,359], tts:[270,359], out:[120,359]
+  in:[190,40], sip:[190,118], turn:[190,204], stt:[190,290], dm:[190,376],
+  look:[570,40], back:[570,124], guard:[570,208], norm:[570,292],
+  tts:[570,376], out:[570,460]
 };
 const GROUP = {in:'g-in',sip:'g-sip',turn:'g-turn',stt:'g-stt',dm:'g-dm',
                look:'g-look',back:'g-back',guard:'g-guard',norm:'g-norm',tts:'g-tts',out:'g-out'};
+const NAMES = {in:'Caller speaks',sip:'SIP / media',turn:'VAD + end of turn',stt:'Streaming STT',
+               dm:'Dialogue manager',look:'Product lookup',back:'Backend / CRM',
+               guard:'Output check',norm:'Text normaliser',tts:'TTS',out:'Caller hears'};
 
 const SCENARIOS = [
   {
@@ -199,14 +211,11 @@ const SCENARIOS = [
       {t:'0:00:46', s:'sip'},
       {t:'0:00:47', s:'turn'},
       {t:'0:00:48', s:'stt'},
-      {t:'0:00:51', s:'dm',   who:'Note', msg:'Number captured. No confirmation state, so it is never read back.', bad:true},
-      {t:'0:01:02', s:'norm', who:'Note', msg:'Bot composes "reference number NGD622DD3A3". Nothing splits the identifier.', bad:true},
+      {t:'0:00:51', s:'dm',   who:'Note', msg:'Number captured. There is no confirmation state, so it is never read back.', bad:true},
+      {t:'0:01:02', s:'norm', who:'Note', msg:'The bot composes "reference number NGD622DD3A3". Nothing splits the identifier.', bad:true},
       {t:'0:01:02', s:'tts',  who:'Bot', msg:'"…reference number NGD622DD3A3" — one run, no pause after "number".', bad:true},
-      {t:'0:01:13', s:'out',  who:'Customer', msg:'Cannot tell where the number starts, or whether it is his own number back.', bad:true}
-    ],
-    problem:'Two things in one turn. The customer’s number was taken without confirmation, and the bot’s own number was spoken as an unbroken string.',
-    fix:'A confirmation state that reads any captured value back. Separately, rewrite identifiers before the voice: chunks with SSML <code>&lt;break&gt;</code>, digits one at a time, Latin letters as <code>&lt;say-as interpret-as="characters"&gt;</code>. In fast Bangla ডি and দুই sound almost the same, so a better voice would not fix it.',
-    unsure:'I do not know if NGD622DD3A3 is a new complaint reference or his own number re-encoded. If it is new, the finding is smaller than I wrote it.'
+      {t:'0:01:13', s:'out',  who:'Customer', msg:'Cannot tell where the number starts, or whether it is his own number read back.', bad:true}
+    ]
   },
   {
     label:'Clip 2 · twelve seconds of nothing',
@@ -219,10 +228,7 @@ const SCENARIOS = [
       {t:'0:00:54', s:'in',   who:'Customer', msg:'"Hello?" — he cannot tell if anyone is still there.'},
       {t:'0:00:56', s:'tts',  who:'Bot', msg:'Replies twelve seconds late, and the reply does not answer the question.', bad:true},
       {t:'0:01:00', s:'out',  who:'Customer', msg:'Asks the same question over again.', bad:true}
-    ],
-    problem:'Twelve seconds of open line with no sound. The customer had to prompt the bot to find out the call was live.',
-    fix:'Audible output inside a fixed budget on every turn, with a holding line such as “একটু অপেক্ষা করুন” if the backend has not come back. LiveKit Agents and Pipecat both report per-stage timing, which separates a slow backend from an intent that never fired. A question asked twice should escalate, not deflect again.',
-    unsure:'From the audio a slow backend and a dead intent look identical, and the fix is different for each.'
+    ]
   },
   {
     label:'Clip 3 · within 500 taka',
@@ -232,14 +238,11 @@ const SCENARIOS = [
       {t:'0:01:25', s:'turn'},
       {t:'0:01:26', s:'stt'},
       {t:'0:01:27', s:'dm'},
-      {t:'0:01:28', s:'look', who:'Note', msg:'Budget not applied as a filter. The lookup returns the nearest package instead of nothing.', bad:true},
-      {t:'0:01:28', s:'guard',who:'Note', msg:'Nothing compares the figure in the sentence against the limit given.', bad:true},
+      {t:'0:01:28', s:'look', who:'Note', msg:'The budget is not applied as a filter, so the lookup returns the nearest package instead of nothing.', bad:true},
+      {t:'0:01:28', s:'guard',who:'Note', msg:'Nothing compares the figure in the sentence against the limit he gave.', bad:true},
       {t:'0:01:28', s:'tts',  who:'Bot', msg:'"Within 500 taka, the closest one is a 20 Mbps package at 525 taka per month."', bad:true},
       {t:'0:01:35', s:'out',  who:'Customer', msg:'Hears a price above his limit described as inside it.', bad:true}
-    ],
-    problem:'The sentence contradicts itself. 525 is not within 500, and the bot said both halves in one breath.',
-    fix:'Numeric conditions belong in the query, as a SQL <code>WHERE</code> clause or a pgvector metadata filter, not in the model. If nothing is under the limit, say so and offer the closest option separately. The output check catches this too, by comparing the figure against the limit.',
-    unsure:'I did not have the real package list, so I cannot say if 525 is even right. The 1207 taka figure in the same clip looks odd beside the others and I could not tell whether that is the price list or the readout.'
+    ]
   },
   {
     label:'Clip 4 · wrong rider',
@@ -253,10 +256,7 @@ const SCENARIOS = [
       {t:'0:01:40', s:'guard',who:'Note', msg:'Nothing stops the model narrating its own retrieval state to the customer.', bad:true},
       {t:'0:01:40', s:'tts',  who:'Bot', msg:'Says it received Hospital Care Rider information instead of MediCare, then describes the wrong one.', bad:true},
       {t:'0:01:57', s:'out',  who:'Customer', msg:'Has to ask again. The answer arrives at 0:02:03.', bad:true}
-    ],
-    problem:'The worst line in the five clips. The customer was told out loud which document the system fetched by mistake.',
-    fix:'Look products up by id, as a pgvector metadata filter or a plain SQL join, so two similar names cannot be swapped. Then structured output from the model and a validator in front of the voice that refuses anything mentioning retrieval, or any figure not in the source record.',
-    unsure:'I am assuming similarity search picked the wrong document. It could be one mislabelled record, which is a much smaller fix.'
+    ]
   },
   {
     label:'Clip 5 · dead line',
@@ -268,10 +268,7 @@ const SCENARIOS = [
       {t:'0:00:22', s:'in',   who:'Customer', msg:'"Hello?" — louder again. He thinks the line is dead.'},
       {t:'0:00:28', s:'tts',  who:'Bot', msg:'First words of the call: "thank you sir". He had only said hello.', bad:true},
       {t:'0:00:28', s:'out',  who:'Customer', msg:'Twenty eight seconds before the bot speaks.', bad:true}
-    ],
-    problem:'Two stages failed in a row. The opening never fired on answer, then the customer’s speech never registered as a turn.',
-    fix:'Fire the opening from the SIP call-answer event instead of waiting for speech, plus a no-input timeout. Silero VAD catches that there is speech; Smart Turn v3 decides he has finished, instead of a silence countdown that never completes.',
-    unsure:'The first thirteen seconds are genuine digital silence, so the recording may start before the audio path is up. Then only the four hellos stand.'
+    ]
   },
   {
     label:'With the fixes in',
@@ -283,13 +280,10 @@ const SCENARIOS = [
       {t:'0:00:49', s:'dm',   who:'Bot', msg:'"আপনার নম্বরটি 0 1 9 4 2 6 2 7 9 6 2, ঠিক আছে?" — read back before anything is filed.'},
       {t:'0:00:52', s:'look'},
       {t:'0:00:53', s:'guard',who:'Note', msg:'Output checked against the record. No internal language, every figure present.'},
-      {t:'0:00:53', s:'norm', who:'Note', msg:'NGD622DD3A3 rewritten as NGD · 6 2 2 · D D · 3 A 3, SSML breaks between chunks.'},
+      {t:'0:00:53', s:'norm', who:'Note', msg:'NGD622DD3A3 rewritten as NGD · 6 2 2 · D D · 3 A 3, with SSML breaks between chunks.'},
       {t:'0:00:54', s:'tts',  who:'Bot', msg:'"আপনার রেফারেন্স নম্বর" — pause — "এন জি ডি, ছয় দুই দুই, ডি ডি, তিন এ তিন".'},
-      {t:'0:00:59', s:'out',  who:'Customer', msg:'Hears his number confirmed and the reference in chunks he can write down.'}
-    ],
-    problem:'Nothing breaks. The turn takes about thirteen seconds instead of twenty seven.',
-    fix:'No change of speech vendor. A confirmation state, an SSML normalisation step, and a validator in front of the voice. Those three cover eleven of the 28 findings.',
-    unsure:'This is the version I would want to test, not one I have built. I have read the LiveKit Agents and Pipecat docs and that is as far as it goes.'
+      {t:'0:00:59', s:'out',  who:'Customer', msg:'Hears his number confirmed, and the reference in chunks he can write down.'}
+    ]
   }
 ];
 
@@ -300,8 +294,8 @@ const total = route.getTotalLength();
 let curLen = 0;
 
 const SAMPLES = [];
-for (let i = 0; i <= 700; i++){
-  const l = total * i / 700, p = route.getPointAtLength(l);
+for (let i = 0; i <= 900; i++){
+  const l = total * i / 900, p = route.getPointAtLength(l);
   SAMPLES.push([l, p.x, p.y]);
 }
 const LEN = {};
@@ -316,8 +310,9 @@ for (const k in ANCHORS){
 }
 
 const pillsEl = document.getElementById('pills');
-const logEl = document.getElementById('log');
-const verdictEl = document.getElementById('verdict');
+const stepsEl = document.getElementById('steps');
+const labEl = document.getElementById('lab');
+const msgEl = document.getElementById('msg');
 const runBtn = document.getElementById('run');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -332,12 +327,17 @@ SCENARIOS.forEach((sc, i) => {
 let current = 0, playing = false, timers = [], anim = null;
 const stages = () => document.querySelectorAll('.st');
 
+function buildSteps(sc){
+  stepsEl.innerHTML = '';
+  sc.steps.forEach(() => stepsEl.appendChild(document.createElement('i')));
+}
+
 function reset(){
   timers.forEach(clearTimeout); timers = [];
   if (anim) cancelAnimationFrame(anim);
   stages().forEach(g => g.classList.remove('live','done','broke'));
   dot.classList.remove('on','bad');
-  logEl.innerHTML = '';
+  [...stepsEl.children].forEach(i => i.className = '');
 }
 
 function placeAt(len, bad, animate){
@@ -350,7 +350,7 @@ function placeAt(len, bad, animate){
   dot.classList.toggle('bad', !!bad);
   if (!animate || reduce){ go(len); return; }
   const from = curLen;
-  const t0 = performance.now(), dur = 400;
+  const t0 = performance.now(), dur = 420;
   if (anim) cancelAnimationFrame(anim);
   const tick = now => {
     const k = Math.min(1, (now - t0) / dur);
@@ -361,40 +361,21 @@ function placeAt(len, bad, animate){
   anim = requestAnimationFrame(tick);
 }
 
-function addLine(step){
-  const li = document.createElement('li');
-  if (step.bad) li.className = 'bad';
-  const tc = document.createElement('span');
-  tc.className = 'tc'; tc.textContent = step.t;
-  const body = document.createElement('div');
-  if (step.who){
-    const w = document.createElement('span');
-    w.className = 'who'; w.textContent = step.who + ' — ';
-    body.appendChild(w);
-  }
-  const m = document.createElement('span');
-  m.className = 'msg'; m.textContent = step.msg || '';
-  body.appendChild(m);
-  li.appendChild(tc); li.appendChild(body);
-  logEl.appendChild(li);
+function say(step){
+  labEl.textContent = step.t + '   ' + (step.who || NAMES[step.s]);
+  if (step.msg) msgEl.textContent = step.msg;
 }
 
-function mark(step, live){
+function mark(step, k, live){
   const g = document.getElementById(GROUP[step.s]);
-  if (!g) return;
-  if (live) stages().forEach(x => x.classList.remove('live'));
-  g.classList.add('done');
-  if (live) g.classList.add('live');
-  if (step.bad) g.classList.add('broke');
-}
-
-function renderVerdict(sc){
-  verdictEl.innerHTML = '';
-  [['Problem', sc.problem], ['Fix', sc.fix], ['Not sure', sc.unsure]].forEach(([k, v]) => {
-    const dt = document.createElement('dt'); dt.textContent = k;
-    const dd = document.createElement('dd'); dd.innerHTML = v;
-    verdictEl.appendChild(dt); verdictEl.appendChild(dd);
-  });
+  if (g){
+    if (live) stages().forEach(x => x.classList.remove('live'));
+    g.classList.add('done');
+    if (live) g.classList.add('live');
+    if (step.bad) g.classList.add('broke');
+  }
+  const seg = stepsEl.children[k];
+  if (seg) seg.className = step.bad ? 'bad' : 'on';
 }
 
 function select(i){
@@ -402,10 +383,11 @@ function select(i){
   svg.classList.remove('flowing');
   [...pillsEl.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
   const sc = SCENARIOS[i];
-  renderVerdict(sc);
+  buildSteps(sc);
   reset();
-  sc.steps.forEach(st => { if (st.who) addLine(st); mark(st, false); });
+  sc.steps.forEach((st, k) => mark(st, k, false));
   const last = sc.steps[sc.steps.length - 1];
+  say(last);
   placeAt(LEN[last.s], !!last.bad, false);
   runBtn.textContent = 'Replay';
 }
@@ -416,12 +398,12 @@ function play(){
   reset();
   svg.classList.add('flowing');
   const sc = SCENARIOS[current];
-  const gap = reduce ? 70 : 620;
+  const gap = reduce ? 80 : 760;
   sc.steps.forEach((st, k) => {
     timers.push(setTimeout(() => {
-      mark(st, true);
+      mark(st, k, true);
       placeAt(LEN[st.s], !!st.bad, true);
-      if (st.who) addLine(st);
+      say(st);
       if (k === sc.steps.length - 1){
         playing = false; runBtn.disabled = false; runBtn.textContent = 'Replay';
         svg.classList.remove('flowing');
