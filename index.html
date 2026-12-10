@@ -6,64 +6,61 @@
 <title>Call pipeline walkthrough</title>
 <meta name="description" content="Pick a clip, press play, and one turn runs through the voice bot pipeline and stops where that clip broke.">
 <style>
-html,body{margin:0;background:#fff;color:#111}
+html,body{margin:0;background:#23272b;color:#fff}
 body{
   font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1000px;margin:0 auto;padding:24px 18px 40px}
-h1{font-size:21px;font-weight:600;margin:0 0 3px}
-.by{margin:0 0 18px;font-size:13px;color:#666}
+h1{font-size:21px;font-weight:600;margin:0 0 3px;color:#fff}
+.by{margin:0 0 18px;font-size:13px;color:#fff;opacity:.6}
 
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
 #pills{display:flex;flex-wrap:wrap;gap:6px}
-button{font:inherit;cursor:pointer;background:#fff;color:#111;border:1px solid #bbb;padding:4px 10px}
-button:hover{border-color:#666}
-button[aria-pressed="true"]{background:#111;border-color:#111;color:#fff}
-#run{margin-left:auto;font-weight:600;border-color:#111}
+button{font:inherit;cursor:pointer;background:transparent;color:#fff;border:1px solid #585f65;padding:4px 10px}
+button:hover{border-color:#9aa3aa}
+button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#23272b}
+#run{margin-left:auto;font-weight:600;border-color:#9aa3aa}
 #run[disabled]{opacity:.4;cursor:default}
-button:focus-visible{outline:2px solid #1565c0;outline-offset:1px}
+button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 
 .scroll{overflow-x:auto}
 svg{display:block;width:100%;min-width:760px;height:auto}
-.cap{margin:6px 0 22px;font-size:12.5px;color:#777}
+.cap{margin:6px 0 22px;font-size:12.5px;color:#fff;opacity:.55}
 
-.wire{fill:none;stroke:#aaa;stroke-width:1.4}
-.ah{fill:#aaa}
+.wire{fill:none;stroke:#6d757b;stroke-width:1.4}
+.ah{fill:#6d757b}
 .flowing .wire{stroke-dasharray:6 6;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-24}}
-.trail{fill:none;stroke:#1565c0;stroke-width:2.4;stroke-linecap:round}
-.dot{fill:#1565c0;stroke:#fff;stroke-width:2;opacity:0}
+.dot{fill:#fff;stroke:#23272b;stroke-width:2.5;opacity:0}
 .dot.on{opacity:1}
-.dot.bad{fill:#c62828}
+.dot.bad{fill:#e5705f}
 
-.bx{fill:#fff;stroke:#999;stroke-width:1.3}
-.nm{font-size:15px;font-weight:600;fill:#111}
-.sm{font-size:11.5px;fill:#666}
-.li{font-size:11.5px;fill:#555}
-.endpt .bx{fill:#f2f2f2;stroke-dasharray:3 3}
-.add .bx{stroke:#1565c0;stroke-width:1.8;fill:#f4f8fd}
-.add .nm{fill:#1565c0}
-.done .bx{stroke:#1565c0}
-.live .bx{stroke:#1565c0;stroke-width:2.4;animation:blink 1s ease-in-out infinite}
-.broke .bx{stroke:#c62828;stroke-width:2.4;fill:#fdecea;animation:none}
-.broke .nm{fill:#c62828}
-@keyframes blink{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+.bx{fill:#2c3135;stroke:#565d63;stroke-width:1.3}
+.nm{font-size:15px;font-weight:600;fill:#fff}
+.sm{font-size:11.5px;fill:#fff;opacity:.62}
+.li{font-size:11.5px;fill:#fff;opacity:.62}
+.endpt .bx{fill:#1c2023;stroke-dasharray:3 3}
+.add .bx{stroke:#b9c3ca;stroke-width:1.8;fill:#323940}
+.done .bx{stroke:#aeb7bd}
+.live .bx{stroke:#fff;stroke-width:2.4;animation:blink 1s ease-in-out infinite}
+.broke .bx{stroke:#e5705f;stroke-width:2.4;fill:#3a2a28;animation:none}
+@keyframes blink{0%,100%{stroke-opacity:1}50%{stroke-opacity:.3}}
 
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media (max-width:760px){.cols{grid-template-columns:1fr;gap:20px}}
-h2{font-size:13px;font-weight:600;margin:0 0 6px;color:#111}
+h2{font-size:13px;font-weight:600;margin:0 0 6px;color:#fff}
 ul{list-style:none;margin:0;padding:0;min-height:230px}
-li{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:5px 0;border-top:1px solid #eee;font-size:13.5px}
+li{display:grid;grid-template-columns:54px 1fr;gap:8px;padding:5px 0;border-top:1px solid #363c41;font-size:13.5px;color:#fff}
 li:first-child{border-top:none}
-.tc{color:#888;font:11.5px ui-monospace,Consolas,monospace;padding-top:2px}
-.who{color:#888;font-size:12px}
-li.bad .msg,li.bad .who{color:#c62828}
+.tc{color:#fff;opacity:.5;font:11.5px ui-monospace,Consolas,monospace;padding-top:2px}
+.who{color:#fff;opacity:.5;font-size:12px}
+li.bad{border-left:2px solid #e5705f;padding-left:8px;margin-left:-10px}
 dl{margin:0}
-dt{font-size:12px;color:#888;margin-top:11px}
+dt{font-size:12px;color:#fff;opacity:.5;margin-top:11px}
 dt:first-child{margin-top:0}
-dd{margin:1px 0 0;font-size:13.5px}
-code{font:12.5px ui-monospace,Consolas,monospace;background:#f4f4f4;padding:0 3px}
+dd{margin:1px 0 0;font-size:13.5px;color:#fff}
+code{font:12.5px ui-monospace,Consolas,monospace;background:#343b41;padding:0 3px;color:#fff}
 @media (prefers-reduced-motion:reduce){.flowing .wire,.live .bx{animation:none}}
 </style>
 </head>
@@ -98,7 +95,6 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:#f4f4f4;padding:0 3p
   </g>
 
   <path id="route" d="M60,67 H690 V115 H390 V305 H675 V359 H70" fill="none" stroke="none"/>
-  <path id="trail" class="trail" d="M60,67 H690 V115 H390 V305 H675 V359 H70"/>
 
   <g class="st endpt" id="g-in">
     <rect class="bx" x="20" y="40" width="80" height="54"/>
@@ -188,9 +184,9 @@ code{font:12.5px ui-monospace,Consolas,monospace;background:#f4f4f4;padding:0 3p
 
 <script>
 const ANCHORS = {
-  in:[60,67], sip:[220,67], turn:[455,67], stt:[690,67],
-  dm:[390,210], look:[390,172], back:[390,238],
-  guard:[675,359], norm:[415,359], tts:[210,359], out:[70,359]
+  in:[100,67], sip:[120,67], turn:[350,67], stt:[590,67],
+  dm:[390,134], look:[390,134], back:[390,134],
+  guard:[675,326], norm:[530,359], tts:[270,359], out:[120,359]
 };
 const GROUP = {in:'g-in',sip:'g-sip',turn:'g-turn',stt:'g-stt',dm:'g-dm',
                look:'g-look',back:'g-back',guard:'g-guard',norm:'g-norm',tts:'g-tts',out:'g-out'};
@@ -299,11 +295,9 @@ const SCENARIOS = [
 
 const svg = document.getElementById('flow');
 const route = document.getElementById('route');
-const trail = document.getElementById('trail');
 const dot = document.getElementById('dot');
 const total = route.getTotalLength();
-trail.style.strokeDasharray = total;
-trail.style.strokeDashoffset = total;
+let curLen = 0;
 
 const SAMPLES = [];
 for (let i = 0; i <= 700; i++){
@@ -343,7 +337,6 @@ function reset(){
   if (anim) cancelAnimationFrame(anim);
   stages().forEach(g => g.classList.remove('live','done','broke'));
   dot.classList.remove('on','bad');
-  trail.style.strokeDashoffset = total;
   logEl.innerHTML = '';
 }
 
@@ -351,12 +344,12 @@ function placeAt(len, bad, animate){
   const go = l => {
     const p = route.getPointAtLength(l);
     dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
-    trail.style.strokeDashoffset = total - l;
+    curLen = l;
   };
   dot.classList.add('on');
   dot.classList.toggle('bad', !!bad);
   if (!animate || reduce){ go(len); return; }
-  const from = total - parseFloat(trail.style.strokeDashoffset || total);
+  const from = curLen;
   const t0 = performance.now(), dur = 400;
   if (anim) cancelAnimationFrame(anim);
   const tick = now => {
