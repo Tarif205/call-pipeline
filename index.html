@@ -39,6 +39,7 @@ svg{display:block;width:100%;min-width:680px;height:auto}
 .bx{fill:#0c0c0c;stroke:#353532;stroke-width:1.3}
 .hd{font-size:14px;font-weight:600;fill:#fff}
 .sub{font-size:12px;fill:#b9b9b4}
+.hop-l{font-size:11px;fill:#8c8c8c}
 .nm{font-size:15px;font-weight:400;fill:#b8b8b8}
 .sm{font-size:11.5px;fill:#8c8c8c}
 .li{font-size:11.5px;fill:#8c8c8c}
@@ -103,9 +104,13 @@ svg{display:block;width:100%;min-width:680px;height:auto}
     <path class="wire" d="M570,260 V284"/> <path class="ah" d="M566,284 L570,292 L574,284 z"/>
     <path class="wire" d="M570,344 V368"/> <path class="ah" d="M566,368 L570,376 L574,368 z"/>
     <path class="wire" d="M570,428 V452"/> <path class="ah" d="M566,452 L570,460 L574,452 z"/>
+
+    <path class="wire hop" d="M320,446 H380 V66 H432"/>
+    <path class="ah" d="M432,62 L440,66 L432,70 z"/>
+    <text class="hop-l" x="372" y="256" text-anchor="middle" transform="rotate(-90 372 256)">what the caller asked for</text>
   </g>
 
-  <path id="route" d="M190,40 V534 H380 V10 H570 V504" fill="none" stroke="none"/>
+  <path id="route" d="M190,40 V446 H380 V66 H570 V504" fill="none" stroke="none"/>
 
   <g class="st endpt" id="g-in">
     <rect class="bx" x="60" y="40" width="260" height="44" rx="10"/>
@@ -200,7 +205,7 @@ svg{display:block;width:100%;min-width:680px;height:auto}
 <script>
 const ANCHORS = {
   in:[190,40], sip:[190,118], turn:[190,204], stt:[190,290], dm:[190,376],
-  look:[570,40], back:[570,124], guard:[570,208], norm:[570,292],
+  look:[440,66], back:[570,124], guard:[570,208], norm:[570,292],
   tts:[570,376], out:[570,460]
 };
 const GROUP = {in:'g-in',sip:'g-sip',turn:'g-turn',stt:'g-stt',dm:'g-dm',
