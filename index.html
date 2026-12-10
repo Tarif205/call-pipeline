@@ -21,8 +21,6 @@ button{font:inherit;cursor:pointer;background:transparent;color:#b8b8b8;
        border:1px solid #353532;padding:4px 10px}
 button:hover{border-color:#5b5b5b;color:#fff}
 button[aria-pressed="true"]{background:#b8b8b8;border-color:#b8b8b8;color:#080808}
-#run{margin-left:auto;font-weight:600;border-color:#5b5b5b;color:#fff}
-#run[disabled]{opacity:.4;cursor:default}
 button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 
 .scroll{overflow-x:auto}
@@ -83,7 +81,6 @@ svg{display:block;width:100%;min-width:680px;height:auto}
 
 <div class="bar">
   <span id="pills"></span>
-  <button id="run" type="button">Play</button>
 </div>
 
 <div class="scroll">
@@ -324,7 +321,6 @@ const pillsEl = document.getElementById('pills');
 const stepsEl = document.getElementById('steps');
 const labEl = document.getElementById('lab');
 const msgEl = document.getElementById('msg');
-const runBtn = document.getElementById('run');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 SCENARIOS.forEach((sc, i) => {
@@ -335,7 +331,7 @@ SCENARIOS.forEach((sc, i) => {
   pillsEl.appendChild(b);
 });
 
-let current = 0, playing = false, timers = [], anim = null;
+let current = 0, timers = [], anim = null;
 const stages = () => document.querySelectorAll('.st');
 
 function buildSteps(sc){
@@ -390,42 +386,42 @@ function mark(step, k, live){
   if (seg) seg.className = step.bad ? 'bad' : 'on';
 }
 
-function select(i){
-  current = i; playing = false; runBtn.disabled = false;
-  svg.classList.remove('flowing');
-  [...pillsEl.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
-  const sc = SCENARIOS[i];
-  buildSteps(sc);
+function still(sc){
   reset();
   sc.steps.forEach((st, k) => mark(st, k, false));
   const last = sc.steps[sc.steps.length - 1];
   say(last);
   placeAt(LEN[last.s], !!last.bad, false);
-  runBtn.textContent = 'Replay';
 }
 
 function play(){
-  if (playing) return;
-  playing = true; runBtn.disabled = true; runBtn.textContent = 'Running';
   reset();
   svg.classList.add('flowing');
   const sc = SCENARIOS[current];
-  const gap = reduce ? 80 : 760;
+  const gap = 760, hold = 2600;
   sc.steps.forEach((st, k) => {
     timers.push(setTimeout(() => {
       mark(st, k, true);
       placeAt(LEN[st.s], !!st.bad, true);
       say(st);
       if (k === sc.steps.length - 1){
-        playing = false; runBtn.disabled = false; runBtn.textContent = 'Replay';
         svg.classList.remove('flowing');
         stages().forEach(x => x.classList.remove('live'));
+        timers.push(setTimeout(play, hold));
       }
     }, k * gap));
   });
 }
 
-runBtn.addEventListener('click', play);
+function select(i){
+  current = i;
+  svg.classList.remove('flowing');
+  [...pillsEl.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+  const sc = SCENARIOS[i];
+  buildSteps(sc);
+  if (reduce) still(sc); else play();
+}
+
 select(0);
 </script>
 </body>
